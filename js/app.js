@@ -2,7 +2,11 @@ const { useState, useEffect, useRef } = React;
 
 const NOMOR_WHATSAPP = "6288985715254";
 
-const API_BASE_URL = "http://localhost:5000/api";
+const API_BASE_URL =
+  window.location.hostname === "localhost" ||
+  window.location.hostname === "127.0.0.1"
+    ? "http://localhost:5000/api"
+    : "/api";
 
 function ubahFormatProduk(data) {
   return data.map((produk) => ({

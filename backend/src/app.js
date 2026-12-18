@@ -31,6 +31,4 @@ app.use("/api", apiRoutes);
 app.use(notFoundHandler);
 app.use(errorHandler);
 
-app.listen(PORT, () => {
-  console.log(`Linkora API running at http://localhost:${PORT}`);
-});
+export default app;

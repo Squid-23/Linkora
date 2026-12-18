@@ -1,0 +1,15 @@
+
+[build]
+  command = "npm --prefix backend ci --include=dev && npm --prefix backend run db:generate && mkdir -p dist && cp index.html dist/ && cp -r assets css js dist/"
+  publish = "dist"
+  functions = "netlify/functions"
+
+[functions]
+  node_bundler = "esbuild"
+  external_node_modules = ["express"]
+
+[[redirects]]
+  from = "/api/*"
+  to = "/.netlify/functions/api/:splat"
+  status = 200
+  force = true
